@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Lillik\PriceDecimal\Model;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
+use Magento\Store\Model\ScopeInterface;
 
 class Config implements ConfigInterface
 {
@@ -48,7 +49,7 @@ class Config implements ConfigInterface
      *
      * @return mixed
      */
-    public function getValueByPath($path, $scopeType = 'website')
+    public function getValueByPath($path, $scopeType = ScopeInterface::SCOPE_STORE)
     {
         return $this->getScopeConfig()->getValue($path, $scopeType);
     }
@@ -58,7 +59,7 @@ class Config implements ConfigInterface
      */
     public function isEnable(): bool
     {
-        return (bool) $this->getValueByPath(self::XML_PATH_GENERAL_ENABLE, 'website');
+        return (bool) $this->getValueByPath(self::XML_PATH_GENERAL_ENABLE);
     }
 
     /**
@@ -66,7 +67,7 @@ class Config implements ConfigInterface
      */
     public function canShowPriceDecimal(): bool
     {
-        return (bool) $this->getValueByPath(self::XML_PATH_CAN_SHOW_PRICE_DECIMAL, 'website');
+        return (bool) $this->getValueByPath(self::XML_PATH_CAN_SHOW_PRICE_DECIMAL);
     }
 
     /**
@@ -76,6 +77,6 @@ class Config implements ConfigInterface
      */
     public function getPricePrecision(): int
     {
-        return (int) $this->getValueByPath(self::XML_PATH_PRICE_PRECISION, 'website');
+        return (int) $this->getValueByPath(self::XML_PATH_PRICE_PRECISION);
     }
 }
