@@ -46,7 +46,7 @@ class Price extends AbstractModifier
         $this->moduleConfig = $moduleConfig;
     }
 
-    public function modifyData( array $data )
+    public function modifyData(array $data)
     {
         if ($this->moduleConfig->isEnable()) {
           if (!$this->locator->getProduct()->getId() && $this->dataPersistor->get('catalog_product')) {
@@ -62,21 +62,23 @@ class Price extends AbstractModifier
     /**
      * @inheritDoc
      */
-    public function modifyMeta( array $meta )
+    public function modifyMeta(array $meta)
     {
         return $meta;
     }
 
     /**
-     * Format price to have only two decimals after delimiter
+     * Format price using the configured precision.
      *
      * @param mixed $value
      * @return string
      * @since 101.0.0
      */
     protected function formatPrice($value)
-    { 
-        return $value !== null ? number_format((float)$value, (int) $this->getPricePrecision(), '.', '') : '';
+    {
+        return $value !== null
+            ? number_format((float) $value, $this->getPricePrecision(), '.', '')
+            : '';
     }
 
     /**

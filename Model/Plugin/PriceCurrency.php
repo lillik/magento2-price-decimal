@@ -11,7 +11,7 @@ class PriceCurrency extends PriceFormatPluginAbstract
      * {@inheritdoc}
      */
     public function beforeFormat(
-        \Magento\Directory\Model\PriceCurrency $subject,
+        $subject,
         ...$args
     ) {
         if ($this->getConfig()->isEnable()) {
@@ -34,7 +34,7 @@ class PriceCurrency extends PriceFormatPluginAbstract
      * @return float
      */
     public function aroundRound(
-        \Magento\Directory\Model\PriceCurrency $subject,
+        $subject,
         callable $proceed,
         $price,
         ...$args
@@ -53,7 +53,7 @@ class PriceCurrency extends PriceFormatPluginAbstract
      * @return array
      */
     public function beforeConvertAndFormat(
-        \Magento\Directory\Model\PriceCurrency $subject,
+        $subject,
         ...$args
     ) {
         if ($this->getConfig()->isEnable()) {
@@ -71,7 +71,7 @@ class PriceCurrency extends PriceFormatPluginAbstract
      * @return array
      */
     public function beforeConvertAndRound(
-        \Magento\Directory\Model\PriceCurrency $subject,
+        $subject,
         ...$args
     ) {
         if ($this->getConfig()->isEnable()) {

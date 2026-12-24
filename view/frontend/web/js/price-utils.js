@@ -31,8 +31,9 @@ define([
         var s = '',
             precision, pattern, locale, r;
 
-        format = _.extend(globalPriceFormat, format);
-        precision = isNaN(format.requiredPrecision = Math.abs(format.requiredPrecision)) ? 2 : format.requiredPrecision;
+        format = _.extend({}, globalPriceFormat, format);
+        precision = Number(format.requiredPrecision);
+        precision = Number.isInteger(precision) && precision >= 0 ? precision : 2;
         pattern = format.pattern || '%s';
         locale = window.LOCALE || 'en-US';
         s = '';
@@ -59,15 +60,18 @@ define([
         var s = '',
             precision, integerRequired, decimalSymbol, groupSymbol, groupLength, pattern, i, pad, j, re, r, am;
 
-        format = _.extend(globalPriceFormat, format);
+        format = _.extend({}, globalPriceFormat, format);
 
         // copied from price-option.js | Could be refactored with varien/js.js
 
-        precision = isNaN(format.requiredPrecision = Math.abs(format.requiredPrecision)) ? 2 : format.requiredPrecision;
-        integerRequired = isNaN(format.integerRequired = Math.abs(format.integerRequired)) ? 1 : format.integerRequired;
+        precision = Number(format.requiredPrecision);
+        precision = Number.isInteger(precision) && precision >= 0 ? precision : 2;
+        integerRequired = Number(format.integerRequired);
+        integerRequired = Number.isInteger(integerRequired) && integerRequired >= 0 ? integerRequired : 1;
         decimalSymbol = format.decimalSymbol === undefined ? ',' : format.decimalSymbol;
         groupSymbol = format.groupSymbol === undefined ? '.' : format.groupSymbol;
-        groupLength = format.groupLength === undefined ? 3 : format.groupLength;
+        groupLength = Number(format.groupLength);
+        groupLength = Number.isInteger(groupLength) && groupLength > 0 ? groupLength : 3;
         pattern = format.pattern || '%s';
         
         if (isShowSign === undefined || isShowSign === true) {

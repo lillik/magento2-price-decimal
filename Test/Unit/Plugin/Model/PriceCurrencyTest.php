@@ -29,7 +29,7 @@ class PriceCurrencyTest extends \PHPUnit\Framework\TestCase
     /**
      *
      */
-    public function testAroundFormat()
+    public function testBeforeFormat()
     {
 
         $price = 22.54;
@@ -59,12 +59,11 @@ class PriceCurrencyTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $result = $model->aroundFormat(
+        $result = $model->beforeFormat(
             $this->priceCurrencyMock,
-            $this->closureMock,
             ...$args
         );
 
-        $this->assertEquals(number_format($args[0], $args[2]), $result);
+        $this->assertSame($args, $result);
     }
 }

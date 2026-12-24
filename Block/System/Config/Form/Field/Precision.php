@@ -16,6 +16,7 @@ class Precision implements \Magento\Framework\Option\ArrayInterface
     public function toOptionArray()
     {
         return [
+            ['value' => 0, 'label' => __('0')],
             ['value' => 1, 'label' => __('1')],
             ['value' => 2, 'label' => __('2')],
             ['value' => 3, 'label' => __('3')],

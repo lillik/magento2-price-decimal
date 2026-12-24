@@ -16,11 +16,13 @@ class Currency extends PriceFormatPluginAbstract
      * @return array
      */
     public function beforeToCurrency(
-        \Lillik\PriceDecimal\Model\Currency $subject,
+        $subject,
         ...$arguments
     ) {
         if ($this->getConfig()->isEnable()) {
-            $arguments[1]['precision'] = (int) $subject->getPricePrecision();
+            $options = isset($arguments[1]) && is_array($arguments[1]) ? $arguments[1] : [];
+            $options['precision'] = $subject->getPricePrecision();
+            $arguments[1] = $options;
         }
         return $arguments;
     }

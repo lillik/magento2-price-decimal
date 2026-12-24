@@ -56,17 +56,17 @@ class Config implements ConfigInterface
     /**
      * @return mixed
      */
-    public function isEnable()
+    public function isEnable(): bool
     {
-        return $this->getValueByPath(self::XML_PATH_GENERAL_ENABLE, 'website');
+        return (bool) $this->getValueByPath(self::XML_PATH_GENERAL_ENABLE, 'website');
     }
 
     /**
      * @return mixed
      */
-    public function canShowPriceDecimal()
+    public function canShowPriceDecimal(): bool
     {
-        return $this->getValueByPath(self::XML_PATH_CAN_SHOW_PRICE_DECIMAL, 'website');
+        return (bool) $this->getValueByPath(self::XML_PATH_CAN_SHOW_PRICE_DECIMAL, 'website');
     }
 
     /**
@@ -74,8 +74,8 @@ class Config implements ConfigInterface
      *
      * @return mixed
      */
-    public function getPricePrecision()
+    public function getPricePrecision(): int
     {
-        return $this->getValueByPath(self::XML_PATH_PRICE_PRECISION, 'website');
+        return (int) $this->getValueByPath(self::XML_PATH_PRICE_PRECISION, 'website');
     }
 }

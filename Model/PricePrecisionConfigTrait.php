@@ -19,10 +19,10 @@ trait PricePrecisionConfigTrait
     /**
      * @return int|mixed
      */
-    public function getPricePrecision()
+    public function getPricePrecision(): int
     {
         if ($this->getConfig()->canShowPriceDecimal()) {
-            return $this->getConfig()->getPricePrecision();
+            return (int) $this->getConfig()->getPricePrecision();
         }
 
         return 0;

@@ -15,4 +15,14 @@ interface ConfigInterface
      * @return mixed
      */
     public function isEnable();
+
+    /**
+     * @return bool
+     */
+    public function canShowPriceDecimal();
+
+    /**
+     * @return int
+     */
+    public function getPricePrecision();
 }
